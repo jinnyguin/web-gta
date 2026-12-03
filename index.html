@@ -15,6 +15,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="San Andreas" />
     <title>San Andreas · Grove Street</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="theme-color" content="#000000" />
     <script>
       // The start package (src/assets/includedScenes.ts) is what the play button waits on. Request it with the page
       // rather than once the game's scripts, physics included, have downloaded; boot() takes the response over.
@@ -30,7 +33,18 @@
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
     <script>
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+if ('serviceWorker' in navigator) {
+  (async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
+      const freshInstall = !!registration.installing && !navigator.serviceWorker.controller;
+      await navigator.serviceWorker.ready;
+      if (freshInstall) location.reload();
+    } catch (error) {
+      console.error('Service worker setup failed:', error);
+    }
+  })();
+}
 </script>
   </body>
 </html>
