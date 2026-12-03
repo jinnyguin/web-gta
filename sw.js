@@ -2,7 +2,7 @@
 // The file list between the PRECACHE markers is filled in by build-precache.js (or edit it by hand).
 
 // PRECACHE-START
-const CACHE_NAME = 'game-cache-v1';
+const CACHE_NAME = 'game-cache-v2';
 const PRECACHE = [
   '/',
   '/index.html'
@@ -75,11 +75,11 @@ self.addEventListener('fetch', (event) => {
 
     if (cached) {
       event.waitUntil(refresh);
-      return rangeResponse(request, cached);
+      return cleanRedirect(await rangeResponse(request, cached));
     }
 
     const response = await refresh;
-    if (response) return response;
+    if (response) return cleanRedirect(response);
 
     // Offline and not cached: for page loads fall back to the app shell.
     if (request.mode === 'navigate') {
