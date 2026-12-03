@@ -1,6 +1,6 @@
 {
-  "name": "My Game",
-  "short_name": "My Game",
+  "name": "GTA San Andreas",
+  "short_name": "GTA SA",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
